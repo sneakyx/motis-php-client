@@ -16,8 +16,11 @@ use Sneakyx\MotisPhpClient\MotisClient;
  * MOTIS server with the pinned Aachen test dataset (see
  * .github/workflows/integration.yml). The GTFS feed of that dataset is valid
  * from 2025-12-08 until 2026-12-12, so all tests use a fixed time inside
- * that window; when the pinned dataset is refreshed, TEST_TIME has to be
- * adjusted accordingly.
+ * that window. Because MOTIS only loads the timetable starting at the import
+ * date, CI pins the import window to the dataset validity (first_day
+ * 2025-12-08, num_days 370) so the fixed time stays inside the loaded
+ * window no matter when the import runs; when the pinned dataset is
+ * refreshed, TEST_TIME and the pinned window have to be adjusted together.
  */
 abstract class IntegrationTestCase extends TestCase
 {

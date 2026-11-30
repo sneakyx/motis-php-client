@@ -9,7 +9,7 @@ on:
 env:
   MOTIS_VERSION: v2.11.4
   TEST_DATA_BRANCH: aachen
-  CACHE_KEY: motis-v2.11.4-testdata-aachen-v1
+  CACHE_KEY: motis-v2.11.4-testdata-aachen-v2
 
 jobs:
   integration:
@@ -54,6 +54,12 @@ jobs:
         working-directory: build
         run: |
           ./motis config aachen.osm.pbf AVV_GTFS_Masten_mit_SPNV.zip
+          # Pin the loaded timetable window to the GTFS validity of the
+          # pinned dataset instead of importing relative to "today", so
+          # the fixed TEST_TIME of the integration suite stays inside the
+          # window no matter when the import runs (see issue #10).
+          sed -i 's/^  first_day: TODAY/  first_day: 2025-12-08/' config.yml
+          sed -i 's/^  num_days: 365/  num_days: 370/' config.yml
           sed -i '/^tiles:/,/^timetable:/{/^timetable:/!d}' config.yml
           ./motis import
 
@@ -81,3 +87,4 @@ jobs:
         with:
           name: motis-server-log
           path: build/server.log
+          if-no-files-found: ignore
