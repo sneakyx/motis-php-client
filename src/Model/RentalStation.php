@@ -75,8 +75,6 @@ class RentalStation implements ModelInterface, ArrayAccess, \JsonSerializable
         'form_factors' => '\Sneakyx\MotisPhpClient\Model\RentalFormFactor[]',
         'vehicle_types_available' => 'array<string,int>',
         'vehicle_docks_available' => 'array<string,int>',
-        'capacity' => 'int',
-        'num_docks_available' => 'int',
         'station_area' => '\Sneakyx\MotisPhpClient\Model\EncodedPolyline[][]',
         'bbox' => 'float[]'
     ];
@@ -106,8 +104,6 @@ class RentalStation implements ModelInterface, ArrayAccess, \JsonSerializable
         'form_factors' => null,
         'vehicle_types_available' => null,
         'vehicle_docks_available' => null,
-        'capacity' => null,
-        'num_docks_available' => null,
         'station_area' => null,
         'bbox' => null
     ];
@@ -135,8 +131,6 @@ class RentalStation implements ModelInterface, ArrayAccess, \JsonSerializable
         'form_factors' => false,
         'vehicle_types_available' => false,
         'vehicle_docks_available' => false,
-        'capacity' => false,
-        'num_docks_available' => false,
         'station_area' => false,
         'bbox' => false
     ];
@@ -244,8 +238,6 @@ class RentalStation implements ModelInterface, ArrayAccess, \JsonSerializable
         'form_factors' => 'formFactors',
         'vehicle_types_available' => 'vehicleTypesAvailable',
         'vehicle_docks_available' => 'vehicleDocksAvailable',
-        'capacity' => 'capacity',
-        'num_docks_available' => 'numDocksAvailable',
         'station_area' => 'stationArea',
         'bbox' => 'bbox'
     ];
@@ -273,8 +265,6 @@ class RentalStation implements ModelInterface, ArrayAccess, \JsonSerializable
         'form_factors' => 'setFormFactors',
         'vehicle_types_available' => 'setVehicleTypesAvailable',
         'vehicle_docks_available' => 'setVehicleDocksAvailable',
-        'capacity' => 'setCapacity',
-        'num_docks_available' => 'setNumDocksAvailable',
         'station_area' => 'setStationArea',
         'bbox' => 'setBbox'
     ];
@@ -302,8 +292,6 @@ class RentalStation implements ModelInterface, ArrayAccess, \JsonSerializable
         'form_factors' => 'getFormFactors',
         'vehicle_types_available' => 'getVehicleTypesAvailable',
         'vehicle_docks_available' => 'getVehicleDocksAvailable',
-        'capacity' => 'getCapacity',
-        'num_docks_available' => 'getNumDocksAvailable',
         'station_area' => 'getStationArea',
         'bbox' => 'getBbox'
     ];
@@ -382,8 +370,6 @@ class RentalStation implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('form_factors', $data ?? [], null);
         $this->setIfExists('vehicle_types_available', $data ?? [], null);
         $this->setIfExists('vehicle_docks_available', $data ?? [], null);
-        $this->setIfExists('capacity', $data ?? [], null);
-        $this->setIfExists('num_docks_available', $data ?? [], null);
         $this->setIfExists('station_area', $data ?? [], null);
         $this->setIfExists('bbox', $data ?? [], null);
     }
@@ -932,60 +918,6 @@ class RentalStation implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable vehicle_docks_available cannot be null');
         }
         $this->container['vehicle_docks_available'] = $vehicle_docks_available;
-
-        return $this;
-    }
-
-    /**
-     * Gets capacity
-     *
-     * @return int|null
-     */
-    public function getCapacity()
-    {
-        return $this->container['capacity'];
-    }
-
-    /**
-     * Sets capacity
-     *
-     * @param int|null $capacity Number of docks or parking spots at this station.
-     *
-     * @return self
-     */
-    public function setCapacity($capacity)
-    {
-        if (is_null($capacity)) {
-            throw new \InvalidArgumentException('non-nullable capacity cannot be null');
-        }
-        $this->container['capacity'] = $capacity;
-
-        return $this;
-    }
-
-    /**
-     * Gets num_docks_available
-     *
-     * @return int|null
-     */
-    public function getNumDocksAvailable()
-    {
-        return $this->container['num_docks_available'];
-    }
-
-    /**
-     * Sets num_docks_available
-     *
-     * @param int|null $num_docks_available Total number of free docks at this station, for feeds that publish the total instead of per vehicle type counts. Absent if the feed does not publish num_docks_available.
-     *
-     * @return self
-     */
-    public function setNumDocksAvailable($num_docks_available)
-    {
-        if (is_null($num_docks_available)) {
-            throw new \InvalidArgumentException('non-nullable num_docks_available cannot be null');
-        }
-        $this->container['num_docks_available'] = $num_docks_available;
 
         return $this;
     }
