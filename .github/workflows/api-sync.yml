@@ -60,18 +60,25 @@ jobs:
           fi
 
       - name: Open a pull request with the regenerated API
+        # Note: creating the PR with the built-in GITHUB_TOKEN requires the
+        # repository setting "Allow GitHub Actions to create and approve
+        # pull requests" (Settings -> Actions -> General) to be enabled.
         if: steps.diff.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="${{ steps.tag.outputs.tag }}"
-          BRANCH="api-sync/motis-${TAG}"
+          BRANCH="api-sync/motis-$TAG"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$BRANCH"
           git add -A
           git commit -m "feat: sync API with MOTIS $TAG"
           git push origin "$BRANCH" --force
-          gh pr create --base main --head "$BRANCH" --reviewer sneakyx \
-            --title "Sync API with MOTIS $TAG" \
-            --body "Regenerates the OpenAPI generated code (src/Model, ObjectSerializer.php, ApiException.php) and the vendored openapi.yaml from the MOTIS release $TAG. The unit test suite passed in the sync workflow before this pull request was created; CI does not run again here because the pull request was opened with the repository token. Closes nothing; merge and tag a package release (for example 0.2.0 for MOTIS $TAG) to keep versions in sync."
+          if [ "$(gh pr list --head "$BRANCH" --json number --jq length)" != "0" ]; then
+            echo "A pull request for $BRANCH already exists; it was left untouched."
+          else
+            gh pr create --base main --head "$BRANCH" --reviewer sneakyx \
+              --title "Sync API with MOTIS $TAG" \
+              --body "Regenerates the OpenAPI generated code (src/Model, ObjectSerializer.php, ApiException.php) and the vendored openapi.yaml from the MOTIS release $TAG. The unit test suite passed in the sync workflow before this pull request was created; CI does not run again here because the pull request was opened with the repository token. Closes nothing; merge and tag a package release (for example 0.2.0 for MOTIS $TAG) to keep versions in sync."
+          fi
