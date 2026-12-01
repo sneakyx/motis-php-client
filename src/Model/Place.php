@@ -85,8 +85,6 @@ class Place implements ModelInterface, ArrayAccess, \JsonSerializable
         'flex_id' => 'string',
         'flex_start_pickup_drop_off_window' => '\DateTime',
         'flex_end_pickup_drop_off_window' => '\DateTime',
-        'pickup_booking_rule' => '\Sneakyx\MotisPhpClient\Model\BookingRule',
-        'drop_off_booking_rule' => '\Sneakyx\MotisPhpClient\Model\BookingRule',
         'modes' => '\Sneakyx\MotisPhpClient\Model\Mode[]'
     ];
 
@@ -125,8 +123,6 @@ class Place implements ModelInterface, ArrayAccess, \JsonSerializable
         'flex_id' => null,
         'flex_start_pickup_drop_off_window' => 'date-time',
         'flex_end_pickup_drop_off_window' => 'date-time',
-        'pickup_booking_rule' => null,
-        'drop_off_booking_rule' => null,
         'modes' => null
     ];
 
@@ -163,8 +159,6 @@ class Place implements ModelInterface, ArrayAccess, \JsonSerializable
         'flex_id' => false,
         'flex_start_pickup_drop_off_window' => false,
         'flex_end_pickup_drop_off_window' => false,
-        'pickup_booking_rule' => false,
-        'drop_off_booking_rule' => false,
         'modes' => false
     ];
 
@@ -281,8 +275,6 @@ class Place implements ModelInterface, ArrayAccess, \JsonSerializable
         'flex_id' => 'flexId',
         'flex_start_pickup_drop_off_window' => 'flexStartPickupDropOffWindow',
         'flex_end_pickup_drop_off_window' => 'flexEndPickupDropOffWindow',
-        'pickup_booking_rule' => 'pickupBookingRule',
-        'drop_off_booking_rule' => 'dropOffBookingRule',
         'modes' => 'modes'
     ];
 
@@ -319,8 +311,6 @@ class Place implements ModelInterface, ArrayAccess, \JsonSerializable
         'flex_id' => 'setFlexId',
         'flex_start_pickup_drop_off_window' => 'setFlexStartPickupDropOffWindow',
         'flex_end_pickup_drop_off_window' => 'setFlexEndPickupDropOffWindow',
-        'pickup_booking_rule' => 'setPickupBookingRule',
-        'drop_off_booking_rule' => 'setDropOffBookingRule',
         'modes' => 'setModes'
     ];
 
@@ -357,8 +347,6 @@ class Place implements ModelInterface, ArrayAccess, \JsonSerializable
         'flex_id' => 'getFlexId',
         'flex_start_pickup_drop_off_window' => 'getFlexStartPickupDropOffWindow',
         'flex_end_pickup_drop_off_window' => 'getFlexEndPickupDropOffWindow',
-        'pickup_booking_rule' => 'getPickupBookingRule',
-        'drop_off_booking_rule' => 'getDropOffBookingRule',
         'modes' => 'getModes'
     ];
 
@@ -446,8 +434,6 @@ class Place implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('flex_id', $data ?? [], null);
         $this->setIfExists('flex_start_pickup_drop_off_window', $data ?? [], null);
         $this->setIfExists('flex_end_pickup_drop_off_window', $data ?? [], null);
-        $this->setIfExists('pickup_booking_rule', $data ?? [], null);
-        $this->setIfExists('drop_off_booking_rule', $data ?? [], null);
         $this->setIfExists('modes', $data ?? [], null);
     }
 
@@ -1227,60 +1213,6 @@ class Place implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable flex_end_pickup_drop_off_window cannot be null');
         }
         $this->container['flex_end_pickup_drop_off_window'] = $flex_end_pickup_drop_off_window;
-
-        return $this;
-    }
-
-    /**
-     * Gets pickup_booking_rule
-     *
-     * @return \Sneakyx\MotisPhpClient\Model\BookingRule|null
-     */
-    public function getPickupBookingRule()
-    {
-        return $this->container['pickup_booking_rule'];
-    }
-
-    /**
-     * Sets pickup_booking_rule
-     *
-     * @param \Sneakyx\MotisPhpClient\Model\BookingRule|null $pickup_booking_rule for `FLEX` transports, the booking rule for boarding at this place (`from` of the leg)
-     *
-     * @return self
-     */
-    public function setPickupBookingRule($pickup_booking_rule)
-    {
-        if (is_null($pickup_booking_rule)) {
-            throw new \InvalidArgumentException('non-nullable pickup_booking_rule cannot be null');
-        }
-        $this->container['pickup_booking_rule'] = $pickup_booking_rule;
-
-        return $this;
-    }
-
-    /**
-     * Gets drop_off_booking_rule
-     *
-     * @return \Sneakyx\MotisPhpClient\Model\BookingRule|null
-     */
-    public function getDropOffBookingRule()
-    {
-        return $this->container['drop_off_booking_rule'];
-    }
-
-    /**
-     * Sets drop_off_booking_rule
-     *
-     * @param \Sneakyx\MotisPhpClient\Model\BookingRule|null $drop_off_booking_rule for `FLEX` transports, the booking rule for alighting at this place (`to` of the leg)
-     *
-     * @return self
-     */
-    public function setDropOffBookingRule($drop_off_booking_rule)
-    {
-        if (is_null($drop_off_booking_rule)) {
-            throw new \InvalidArgumentException('non-nullable drop_off_booking_rule cannot be null');
-        }
-        $this->container['drop_off_booking_rule'] = $drop_off_booking_rule;
 
         return $this;
     }
